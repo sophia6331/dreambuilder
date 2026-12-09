@@ -1,0 +1,365 @@
+<div id="top" data-title="官網方案介紹">
+<nav class="nav" aria-label="頁面導覽"><ul>
+  <li><a href="#examples">範例</a></li>
+  <li><a href="#plans">方案</a></li>
+  <li><a href="#fees">費用</a></li>
+  <li><a href="#about">關於 Sophia</a></li>
+</ul></nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="deco">{{SPARK:hero}}</div>
+  <div class="wrap grid">
+    <div>
+      <h1>把熱愛寫成專頁<br><span class="hl">所有預約不漏接</span></h1>
+      <p class="sub">要什麼功能，像點菜一樣自己挑。從介紹課程、放照片，到線上預約、學員紀錄、LINE 自動提醒，需要的才加，不用一次買齊。</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#examples">看真實範例</a>
+        <a class="btn btn-ghost" href="#plans">看方案與價格</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="fl fl-b">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>前台首頁</span></div>
+          <div class="crop">{{FRONT_HERO}}</div>
+        </div>
+      </div>
+      <div class="fl fl-a">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>後台・預約日曆</span></div>
+          <div class="crop"><img data-same="adminimg" alt=""></div>
+        </div>
+      </div>
+      <span class="chip c1">報名人數隨時掌握</span>
+      <span class="chip c2">隨時增刪課程</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= EXAMPLES ================= -->
+<section class="sec s-mint" id="examples">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">真實範例</span>
+      <h2>看看其他人的網站，給你一些靈感</h2>
+      <p class="lead">這是「微雨漫作 Wayee Studio」手作教室的官網。客人看到的是官網，老師看得到的是後台和業績。</p>
+    </div>
+
+    <div class="showcase">
+      <div class="deckwrap">
+        <div class="deck" id="deck" data-active="front">
+          <article class="dcard on" data-card="front" aria-label="前台畫面">
+            <div class="browser">
+              <div class="bar"><i></i><i></i><i></i><span>前台首頁</span></div>
+              <div class="scrollbox" tabindex="0" aria-label="前台首頁畫面，可上下捲動">{{FRONT_FULL}}</div>
+            </div>
+          </article>
+          <article class="dcard" data-card="back" aria-label="後台畫面">
+            <div class="browser">
+              <div class="bar"><i></i><i></i><i></i><span>後台・預約日曆</span></div>
+              <div class="scrollbox" tabindex="0" aria-label="後台預約日曆畫面，可上下捲動"><img id="adminimg" src="{{ADMIN}}" alt="後台預約日曆：月曆顯示每個時段的報名人數，點選日期可看報名名單與備課人數"></div>
+            </div>
+          </article>
+        </div>
+        <div class="dots" role="group" aria-label="切換畫面">
+          <button type="button" data-pick="front" aria-pressed="true">前台</button>
+          <button type="button" data-pick="back" aria-pressed="false">後台</button>
+        </div>
+        <p class="hint">左右滑動，或點文字、點圖片，切換前台與後台</p>
+      </div>
+
+      <div class="texts">
+        <div class="txt on" data-card="front" role="button" tabindex="0" aria-pressed="true">
+          <h3><span class="tag t1">前台</span>客人看到的</h3>
+          <ul class="ticks">
+            <li>手作課程介紹與完整照片牆</li>
+            <li>本月課程，點課程名稱就能報名，也能切換月曆檢視</li>
+            <li>許願課程：想上的課沒開，客人可以許願、揪團開課</li>
+            <li>一鍵用 LINE 聯絡</li>
+          </ul>
+        </div>
+        <div class="txt" data-card="back" role="button" tabindex="0" aria-pressed="false">
+          <h3><span class="tag t2">後台</span>老師看到的</h3>
+          <ul class="ticks">
+            <li><b>月曆一眼看懂：</b>綠色是已有人報名，灰色是還沒人報名，旁邊的 3/6 代表已報名 3 人、名額 6 人。</li>
+            <li><b>點一天看細節：</b>當天的開課行程、報名名單（暱稱、人數、負責老師）。</li>
+            <li><b>自己也能補登：</b>客人用 LINE 或電話報名，老闆按「新增預約」就能登記，每筆都標示來源。</li>
+            <li><b>只看某位老師：</b>上方可以切換，看單一老師的課表。</li>
+            <li><b>左側選單：</b>預約日曆、主視覺、主題課程、每月課表、其他手作。每一項就是網站上的一個區塊，點進去就能改文字、換照片。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANS ================= -->
+<section class="sec s-cream" id="plans">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">挑選你要的積木</span>
+      <h2>方案與價格</h2>
+      <p class="lead">先有一個「基本盤」，再像積木一樣加上您需要的功能。積木有先後順序，例如要有後台，才能加預約。所有價格為一次性費用，未稅。</p>
+    </div>
+    <div class="mods">
+      <div class="mod">
+        <div class="ico i1">🏠</div>
+        <div><h3>基本介紹網頁<span style="font-weight:600;color:var(--ink-soft);font-size:.9rem">（基本盤）</span><button class="q" type="button" data-open="t-intro" aria-label="基本介紹網頁是什麼？">?</button></h3>
+          <p>5 頁以內的官網，手機與電腦都好閱讀；每增加 1 頁 +1,000 元</p><span class="need">需要先有：無</span></div>
+        <div class="price"><b>NT$40,000</b><small>未稅</small></div>
+      </div>
+      <div class="mod">
+        <div class="ico i2">🔑</div>
+        <div><h3>後台<button class="q" type="button" data-open="t-admin" aria-label="後台是什麼？">?</button></h3>
+          <p>只有您登入得到的管理畫面，自己改文字、換照片；4 頁以內，每增加 1 頁 +1,000 元</p><span class="need">需要先有：基本介紹網頁</span></div>
+        <div class="price"><b>+NT$5,000</b><small>未稅</small></div>
+      </div>
+      <div class="mod">
+        <div class="ico i3">📅</div>
+        <div><h3>預約<button class="q" type="button" data-open="t-booking" aria-label="預約是什麼？">?</button></h3>
+          <p>客人線上選日期報名，系統自動算剩餘名額，後台有預約日曆</p>
+          <span class="need">需要先有：後台</span><br>
+          <button class="vid" type="button" data-open="video">送宣傳影片</button></div>
+        <div class="price"><b>+NT$5,000</b><small>未稅</small></div>
+      </div>
+      <div class="mod">
+        <div class="ico i4">🎓</div>
+        <div><h3>會員（學員檔案）<button class="q" type="button" data-open="t-member" aria-label="會員是什麼？">?</button></h3>
+          <p>學員用 Google 帳號或 LINE 登入，看自己的預約、出席、作品相簿與繳費紀錄</p><span class="need">需要先有：預約</span></div>
+        <div class="price"><b>+NT$10,000</b><small>未稅</small></div>
+      </div>
+      <div class="mod">
+        <div class="ico i5">💬</div>
+        <div><h3>LINE 官方帳號自動通知<button class="q" type="button" data-open="t-line" aria-label="LINE 官方帳號自動通知是什麼？">?</button></h3>
+          <p>預約成功、上課前提醒等訊息，自動從您的 LINE 官方帳號傳給客人</p><span class="need">需要先有：預約，且您要有 LINE 官方帳號的管理權限</span></div>
+        <div class="price"><b>+NT$10,000</b><small>未稅</small></div>
+      </div>
+      <div class="mod soon">
+        <div class="ico i6">✨</div>
+        <div><h3>AI 自動化功能<sup class="soon">敬請期待</sup></h3>
+          <ul>
+            <li>後台新增課程後，可請 AI 直接生成社群貼文宣傳。</li>
+            <li>每次上傳課程照片後，可生成宣傳影片或貼文。</li>
+          </ul></div>
+        <div class="price"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMBOS ================= -->
+<section class="sec s-lav" id="combos">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">懶人包</span>
+      <h2>常見的組合套餐</h2>
+      <p class="lead">不確定怎麼選，可以直接挑一種組合。</p>
+    </div>
+    <p class="swipe-hint">← 左右滑動看更多 →</p>
+    <div class="combos-wrap">
+      <button class="nb prev" type="button" data-scroll="-1" aria-label="上一個組合">‹</button>
+      <div class="combos" tabindex="0" aria-label="常見組合，可左右滑動">
+        <article class="combo"><h3>展示型</h3><p class="for">想先有一個網路門面，讓人搜尋得到</p>
+          <div class="in"><span class="pill">基本介紹網頁<button class="q" type="button" data-open="t-intro" aria-label="基本介紹網頁是什麼？">?</button></span></div>
+          <div class="tot"><small>總價（未稅）</small><b>NT$40,000</b></div></article>
+        <article class="combo"><h3>管理型</h3><p class="for">想自己改文字、換照片</p>
+          <div class="in"><span class="pill">基本介紹網頁</span>＋<span class="pill">後台<button class="q" type="button" data-open="t-admin" aria-label="後台是什麼？">?</button></span></div>
+          <div class="tot"><small>總價（未稅）</small><b>NT$45,000</b></div></article>
+        <article class="combo"><h3>預約型</h3><p class="for">課程想讓客人不用登入就能線上報名（每次輸入名字）</p>
+          <div class="in"><span class="pill">基本介紹網頁</span>＋<span class="pill">後台</span>＋<span class="pill">預約<button class="q" type="button" data-open="t-booking" aria-label="預約是什麼？">?</button></span></div>
+          <div><button class="vid" type="button" data-open="video">送宣傳影片</button></div>
+          <div class="tot"><small>總價（未稅）</small><b>NT$50,000</b></div></article>
+        <article class="combo"><h3>學員型</h3><p class="for">想記錄每位學員的上課狀況</p>
+          <div class="in"><span class="pill">預約型</span>＋<span class="pill">會員<button class="q" type="button" data-open="t-member" aria-label="會員是什麼？">?</button></span></div>
+          <div><button class="vid" type="button" data-open="video">送宣傳影片</button></div>
+          <div class="tot"><small>總價（未稅）</small><b>NT$60,000</b></div></article>
+        <article class="combo"><h3>完整型</h3><p class="for">想連 LINE 自動提醒，一條龍搞定</p>
+          <div class="in"><span class="pill">學員型</span>＋<span class="pill">LINE 官方帳號自動通知<button class="q" type="button" data-open="t-line" aria-label="LINE 官方帳號自動通知是什麼？">?</button></span></div>
+          <div><button class="vid" type="button" data-open="video">送宣傳影片</button></div>
+          <div class="tot"><small>總價（未稅）</small><b>NT$70,000</b></div></article>
+      </div>
+      <button class="nb next" type="button" data-scroll="1" aria-label="下一個組合">›</button>
+    </div>
+    <p class="also">只想要預約加 LINE 通知、不需要會員，也可以，總價 NT$60,000。</p>
+  </div>
+</section>
+
+<!--IF:SHOW_FEATURE_TABLE-->
+<!-- ================= FEATURE TABLE (hidden by default) ================= -->
+<section class="sec s-white" id="features">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">功能總表</span><h2>功能總表</h2></div>
+    <div class="xscroll"><table class="tbl big">
+      <thead><tr><th>功能</th><th>展示型</th><th>管理型</th><th>預約型</th><th>學員型</th><th>完整型</th></tr></thead>
+      <tbody>
+        <tr><td>介紹網頁（5 頁以內），手機電腦都好看</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>自己登入改文字、換照片（後台 4 頁以內）</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>客人線上選日期報名，自動算剩餘名額</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>預約日曆：誰來、幾個人一目了然</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td><button class="vid" type="button" data-open="video">送宣傳影片</button>（30 秒內）</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+        <tr><td>學員用 Google 或 LINE 登入看自己的紀錄</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td>預約、出席、作品相簿、繳費紀錄</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+        <tr><td>LINE 自動通知與提醒</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+        <tr><td>AI 小助理</td><td>—</td><td>—</td><td>—</td><td>—</td><td>敬請期待</td></tr>
+        <tr><td>線上付款</td><td>目前不提供</td><td>目前不提供</td><td>目前不提供</td><td>目前不提供</td><td>目前不提供</td></tr>
+        <tr><td><b>一次性費用（未稅）</b></td><td>NT$40,000</td><td>NT$45,000</td><td>NT$50,000</td><td>NT$60,000</td><td>NT$70,000</td></tr>
+        <tr><td><b>每年維護費（未稅）</b></td><td>免費</td><td>NT$3,000</td><td>NT$5,000</td><td>NT$7,000</td><td>NT$9,000</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+<!--/IF:SHOW_FEATURE_TABLE-->
+
+<!--IF:SHOW_AI_SECTION-->
+<!-- ================= AI SECTION (hidden by default) ================= -->
+<section class="sec s-lav" id="ai">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow">AI 小助理</span><h2>讓 AI 幫您回客人、寫文案</h2>
+      <p class="lead">AI 小助理會讀您網站裡的課程和名額，再回答客人的問題。不確定的問題，會轉給真人。需要先有完整型方案。</p></div>
+    <div class="xscroll"><table class="tbl big">
+      <thead><tr><th>功能</th><th>白話說明</th><th>價格（未稅）</th></tr></thead>
+      <tbody>
+        <tr><td>課程問答</td><td>客人在 LINE 問課程、價格、還有沒有位子，AI 查資料後回答，並附上報名連結</td><td>NT$20,000</td></tr>
+        <tr><td>老闆問答＋每週摘要</td><td>您可以問「這個月哪堂課最多人？」；每週一自動收到預約與出席重點</td><td>NT$12,000</td></tr>
+        <tr><td>文案小幫手</td><td>一鍵生成課程介紹、社群貼文、LINE 訊息、英文版</td><td>NT$6,000</td></tr>
+        <tr><td>課後回饋</td><td>課後自動問 3 題，AI 整理重點，還能附上續課提醒</td><td>NT$10,000</td></tr>
+      </tbody></table></div>
+    <p class="also">前三項一起買 NT$35,000。</p>
+  </div>
+</section>
+<!--/IF:SHOW_AI_SECTION-->
+
+<!-- ================= FEES ================= -->
+<section class="sec s-butter" id="fees">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">安心須知</span>
+      <h2>其他費用說明</h2>
+    </div>
+    <div class="fees">
+      <div class="card">
+        <h3>🌐 網域（網址）<button class="q" type="button" data-open="t-domain" aria-label="網域是什麼？">?</button></h3>
+        <p>網域可以由我們代為購買。費用依網域種類而定，常見網域約每年 NT$300～800，登記在您的名下。</p>
+      </div>
+      <div class="card">
+        <h3>💬 LINE 官方帳號的訊息費</h3>
+        <p>這筆費用是您直接繳給 LINE，不經過我們。LINE 依每月發送則數收費：200 則以內免費，3,000 則約 NT$1,000，6,000 則約 NT$1,400。回覆客人訊息不計費，詳細以 LINE 官方公告為準。</p>
+      </div>
+      <div class="card wide">
+        <h3>🛠 每年維護費（未稅）<button class="q" type="button" data-open="t-maint" aria-label="每年維護費是什麼？">?</button></h3>
+        <p>含每月 1 次以內的小幅內容修改、系統問題排除。</p>
+        <table class="tbl">
+          <thead><tr><th>模組</th><th>每年維護費</th></tr></thead>
+          <tbody>
+            <tr><td>基本介紹網頁</td><td>免費</td></tr>
+            <tr><td>後台</td><td>NT$3,000</td></tr>
+            <tr><td>預約</td><td>+NT$2,000</td></tr>
+            <tr><td>會員</td><td>+NT$2,000</td></tr>
+            <tr><td>LINE 官方帳號自動通知</td><td>+NT$2,000</td></tr>
+          </tbody>
+        </table>
+        <p class="fine" style="margin-top:12px">例：預約型每年 NT$5,000（後台 3,000＋預約 2,000）。</p>
+      </div>
+      <div class="card wide">
+        <h3>📝 購買前請先知道</h3>
+        <ul class="know">
+          <li>文字、照片、Logo 由您提供</li>
+          <li>設計確認含 2 輪修改</li>
+          <li>線上付款目前不提供</li>
+          <li>超過方案頁數或功能的需求，另行報價</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec s-about" id="about">
+  <div class="deco">
+    <span class="blob" style="left:-90px;top:-70px;width:300px;height:300px;background:radial-gradient(circle,#FFD6E0 0,rgba(255,214,224,0) 70%)"></span>
+    <span class="blob" style="right:-110px;bottom:-60px;width:380px;height:380px;background:radial-gradient(circle,#FFF0B8 0,rgba(255,240,184,0) 70%)"></span>
+    <span class="blob" style="right:12%;top:-80px;width:240px;height:240px;background:radial-gradient(circle,#DCD2F5 0,rgba(220,210,245,0) 70%)"></span>
+    <svg class="scribble" style="left:3%;bottom:8%;width:210px" viewBox="0 0 210 60" fill="none" stroke="#F4B6A0" stroke-width="3.5" stroke-linecap="round"><path d="M4 40 C 24 6, 44 6, 62 36 S 100 66, 120 30 S 164 4, 205 38"/></svg>
+    <svg class="scribble" style="right:4%;top:9%;width:170px" viewBox="0 0 170 60" fill="none" stroke="#B9E2CD" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30 L24 10 L44 50 L64 10 L84 50 L104 10 L124 50 L144 20 L166 34"/></svg>
+    <svg class="scribble" style="left:44%;top:6%;width:110px" viewBox="0 0 110 40" fill="none" stroke="#C9B8EE" stroke-width="3.5" stroke-linecap="round"><path d="M4 28 q 10 -22 22 0 t 22 0 t 22 0 t 22 0 t 14 -4"/></svg>
+    {{SPARK:about}}
+  </div>
+  <div class="wrap">
+    <div class="about">
+      <div class="portrait">
+        <span class="orb"></span>
+        <img src="{{SOPHIA}}" alt="Sophia 的插畫肖像">
+        {{SPARK:portrait}}
+      </div>
+      <div>
+        <span class="eyebrow">認識我</span>
+        <h2>關於 Sophia</h2>
+        <p class="quote">陪女兒練習黏土，陪到自己當老師，腦子跟手一樣停不下來 😆</p>
+        <ul class="ticks">
+          <li>14 年金融業產品 × 行銷經歷</li>
+          <li>AI 專案經理，推動流程優化</li>
+          <li>多張金融、行銷與 AI 證照</li>
+          <li>三峽光明親子館黏土老師</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODALS ================= -->
+<div class="mback" id="m-video" role="dialog" aria-modal="true" aria-labelledby="v-title">
+  <div class="modal">
+    <button class="x" type="button" data-close aria-label="關閉">×</button>
+    <h2 id="v-title">🎬 送宣傳影片</h2>
+    <div class="vtext">
+      <span class="mh">說明</span>
+      <p>只要有加購到「預約」功能，Sophia 就會送您一支 30 秒直式或橫式影片，<b>讓您的新網站和預約方式一次被看見、更促使行動唷！</b></p>
+      <p>Sophia 會幫您擬定腳本到設計製作，如果你喜歡我的聲音，我也很樂意幫你錄旁白 😉 你需要準備的只有影片中官網之外的畫面與素材唷！</p>
+      <ul class="ticks">
+        <li>影片以您的網站畫面為主，剪成 30 秒內的短片</li>
+        <li>網站畫面以外的素材（例如店面、課程實拍、人物照片、Logo），請您提供</li>
+        <li>預約型、學員型、完整型都適用，無需加價</li>
+        <li>影片最多修改 3 次</li>
+      </ul>
+      <span class="mh">範例</span>
+      <div class="vbox">{{INSTAGRAM}}</div>
+    </div>
+  </div>
+</div>
+
+<div class="mback" id="m-t-domain" role="dialog" aria-modal="true" aria-labelledby="t1">
+  <div class="modal sm term"><button class="x" type="button" data-close aria-label="關閉">×</button>
+    <h2 id="t1">網域</h2><em>「客人要輸入什麼才找得到我？」</em>
+    <p>就是網站的門牌號碼，例如 yourname.com。客人輸入它，就能進到您的網站。我們可以代您購買，每年繳一次費用。</p></div>
+</div>
+<div class="mback" id="m-t-intro" role="dialog" aria-modal="true" aria-labelledby="t2">
+  <div class="modal sm term"><button class="x" type="button" data-close aria-label="關閉">×</button>
+    <h2 id="t2">基本介紹網頁</h2><em>「客人上網找到我時，會看到什麼？」</em>
+    <p>就是店面的「網路門面」。放品牌介紹、課程、照片和聯絡方式，手機和電腦都看得清楚。</p></div>
+</div>
+<div class="mback" id="m-t-admin" role="dialog" aria-modal="true" aria-labelledby="t3">
+  <div class="modal sm term"><button class="x" type="button" data-close aria-label="關閉">×</button>
+    <h2 id="t3">後台</h2><em>「我想自己改文字、換照片，要怎麼辦？」</em>
+    <p>一個只有您登入得到的管理畫面。在裡面改文字、換照片、看資料，不用每次都找人幫忙。可以分「管理員」和「老師」兩種登入身分，看到的內容不一樣。</p></div>
+</div>
+<div class="mback" id="m-t-booking" role="dialog" aria-modal="true" aria-labelledby="t4">
+  <div class="modal sm term"><button class="x" type="button" data-close aria-label="關閉">×</button>
+    <h2 id="t4">預約</h2><em>「客人想報名，我不想一直用訊息回覆」</em>
+    <p>客人在網站上選日期和課程就能報名，系統自動算剩幾個名額。您在後台的日曆上，一眼看到哪天哪個時段有幾個人。</p></div>
+</div>
+<div class="mback" id="m-t-member" role="dialog" aria-modal="true" aria-labelledby="t5">
+  <div class="modal sm term"><button class="x" type="button" data-close aria-label="關閉">×</button>
+    <h2 id="t5">會員（學員檔案）</h2><em>「我想記得每位學員」</em>
+    <p>學員用 Google 帳號或 LINE 登入後，可以看到自己的預約、出席、作品相簿和繳費紀錄。您這邊也有一份完整紀錄。</p></div>
+</div>
+<div class="mback" id="m-t-line" role="dialog" aria-modal="true" aria-labelledby="t6">
+  <div class="modal sm term"><button class="x" type="button" data-close aria-label="關閉">×</button>
+    <h2 id="t6">LINE 官方帳號自動通知</h2><em>「我不想每次都手動提醒大家」</em>
+    <p>預約成功、上課前提醒這些訊息，會自動從您的 LINE 官方帳號傳給客人。需要先有預約功能，也要請您開放 LINE 官方帳號的管理權限給我們。</p></div>
+</div>
+<div class="mback" id="m-t-maint" role="dialog" aria-modal="true" aria-labelledby="t7">
+  <div class="modal sm term"><button class="x" type="button" data-close aria-label="關閉">×</button>
+    <h2 id="t7">每年維護費</h2><em>「網站做完之後壞了怎麼辦？」</em>
+    <p>每年固定的費用，讓網站有人顧。包含每月 1 次以內的小幅內容修改和系統問題排除。基本介紹網頁不收這筆費用。</p></div>
+</div>
+</div>

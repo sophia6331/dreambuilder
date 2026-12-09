@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFF8F2">
+<title>歡迎參觀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#4A3B44;line-height:1.8;
+  background:radial-gradient(50% 50% at 85% 10%,rgba(255,227,234,.9) 0,transparent 70%),radial-gradient(45% 45% at 8% 92%,rgba(221,241,231,.9) 0,transparent 70%),
+  radial-gradient(40% 40% at 70% 100%,rgba(255,241,201,.9) 0,transparent 70%),{{PAT}},#FFF8F2}
+#app{width:100%;max-width:100vw}
+body.open{display:block;padding:0;min-height:0;background:#FFF8F2}
+#gdeco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.tw{position:absolute;display:block;width:var(--sz,18px);height:var(--sz,18px);color:var(--c,#F4B66A);animation:tw var(--d,3s) ease-in-out var(--dl,0s) infinite}
+.tw svg{width:100%;height:100%;fill:currentColor;display:block}
+.tw.dot{border-radius:50%;background:currentColor;width:var(--sz,8px);height:var(--sz,8px)}
+@keyframes tw{0%,100%{opacity:.18;transform:scale(.55) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#gate{position:relative;z-index:1;width:min(440px,100%);background:#fff;border-radius:32px;padding:38px 32px 30px;text-align:center;
+  box-shadow:0 20px 60px rgba(184,92,120,.16);border:1px solid rgba(184,92,120,.14)}
+#gate .face{font-size:2.6rem;line-height:1}
+#gate h1{font-size:1.3rem;margin:12px 0 4px;font-weight:800}
+#gate p.hint{margin:0 0 20px;color:#7A6873;font-size:.92rem}
+#gate .q{display:inline-block;margin:0 0 16px;padding:8px 20px;border-radius:18px;background:#FFF1BE;color:#6b4200;font-weight:800;font-size:1.05rem}
+#gate input{width:100%;padding:13px 18px;border-radius:999px;border:2px solid #F2B8C6;font:inherit;font-size:1.05rem;text-align:center;color:inherit;background:#FFFCFD}
+#gate input:focus{outline:3px solid #BFD8F2;outline-offset:2px}
+#gate button{margin-top:14px;width:100%;padding:13px;border-radius:999px;border:0;background:#B85C78;color:#fff;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:0 8px 20px rgba(184,92,120,.28)}
+#gate button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+#msg{min-height:1.9em;margin-top:12px;font-size:.94rem;font-weight:700;color:#B85C78}
+#msg.ok{color:#2f7a5b}
+</style>
+</head>
+<body>
+<div id="gdeco" aria-hidden="true">{{SPARK:gate}}</div>
+<main id="gate">
+  <div class="face">🌷</div>
+  <h1>先回答一個小問題</h1>
+  <p class="hint">答對才能看內容唷</p>
+  <div class="q" id="q"></div>
+  <form id="f" autocomplete="off">
+    <label class="sr" for="a" style="position:absolute;left:-9999px">你的答案</label>
+    <input id="a" name="a" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="請輸入答案" required>
+    <button id="go" type="submit">進入</button>
+  </form>
+  <div id="msg" role="status" aria-live="polite"></div>
+</main>
+<div id="app" hidden></div>
+<script id="payload" type="application/json">{{PAYLOAD}}</script>
+<script>
+(function(){
+  var P=JSON.parse(document.getElementById('payload').textContent);
+  var MAX_TRIES=P.t, LOCK_MS=P.l*60000;
+  var $=function(i){return document.getElementById(i)};
+  $('q').textContent=P.q;
+  var input=$('a'),btn=$('go'),msg=$('msg'),form=$('f'),timer=null,busy=false;
+
+  /* ---- helpers ---- */
+  function norm(s){return String(s).normalize('NFKC').replace(/\s+/g,'').toLowerCase()}
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+  function toB64(buf){var u=new Uint8Array(buf),s='';for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+  function subtle(){return window.crypto&&window.crypto.subtle}
+  async function derive(ans){
+    var km=await subtle().importKey('raw',new TextEncoder().encode(norm(ans)),'PBKDF2',false,['deriveKey']);
+    return subtle().deriveKey({name:'PBKDF2',salt:b64(P.s),iterations:P.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},true,['decrypt']);
+  }
+  async function decrypt(key){
+    var buf=await subtle().decrypt({name:'AES-GCM',iv:b64(P.i)},key,b64(P.c));
+    return new TextDecoder().decode(buf);
+  }
+
+  /* ---- 失敗次數與等待時間（同一個瀏覽器）---- */
+  var KEY='gate_state_v1';
+  function readState(){
+    var a={f:0,u:0},c={f:0,u:0};
+    try{a=JSON.parse(localStorage.getItem(KEY))||a}catch(e){}
+    try{var m=document.cookie.match(/(?:^|; )gate_state_v1=([^;]*)/);if(m)c=JSON.parse(decodeURIComponent(m[1]))||c}catch(e){}
+    return {f:Math.max(a.f||0,c.f||0),u:Math.max(a.u||0,c.u||0)};
+  }
+  function writeState(s){
+    var j=JSON.stringify(s);
+    try{localStorage.setItem(KEY,j)}catch(e){}
+    try{document.cookie=KEY+'='+encodeURIComponent(j)+'; max-age=86400; path=/; SameSite=Lax'}catch(e){}
+  }
+  function clearState(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    try{document.cookie=KEY+'=; max-age=0; path=/'}catch(e){}
+  }
+  function fmt(ms){var s=Math.ceil(ms/1000),m=Math.floor(s/60);s=s%60;return m+':'+(s<10?'0':'')+s}
+  function tick(){
+    var st=readState(),left=st.u-Date.now();
+    if(left>0){
+      input.disabled=true;btn.disabled=true;msg.className='';
+      msg.textContent='錯太多次了，請等 '+fmt(left)+' 後再試';
+      if(!timer)timer=setInterval(tick,500);
+    }else{
+      if(timer){clearInterval(timer);timer=null}
+      if(st.u){writeState({f:0,u:0});msg.textContent=''}
+      input.disabled=false;btn.disabled=false;
+    }
+    return left>0;
+  }
+
+  /* ---- 解鎖 ---- */
+  function reveal(html){
+    var app=$('app');
+    app.innerHTML=html;
+    var root=app.querySelector('[data-title]');
+    if(root)document.title=root.getAttribute('data-title');
+    Array.prototype.forEach.call(app.querySelectorAll('img[data-same]'),function(im){
+      var src=document.getElementById(im.getAttribute('data-same'));if(src)im.src=src.src;
+    });
+    $('gate').remove();var gd=$('gdeco');if(gd)gd.remove();app.hidden=false;document.body.removeAttribute('style');document.body.classList.add('open');
+    document.body.style.cssText='display:block;padding:0;min-height:0';
+    bindUI(app);
+  }
+  async function attempt(ans){
+    var key=await derive(ans);
+    var html=await decrypt(key);           // 答案錯誤時這裡會丟出錯誤，內容不會出現
+    try{sessionStorage.setItem('gate_k',toB64(await subtle().exportKey('raw',key)))}catch(e){}
+    clearState();
+    reveal(html);
+  }
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(busy||tick())return;
+    if(!subtle()){msg.className='';msg.textContent='這個瀏覽器環境不支援，請用 https 網址或較新的瀏覽器開啟';return}
+    busy=true;btn.disabled=true;msg.className='';msg.textContent='檢查中…';
+    try{await attempt(input.value)}
+    catch(err){
+      var st=readState();st.f=(st.f||0)+1;
+      if(st.f>=MAX_TRIES){st={f:0,u:Date.now()+LOCK_MS};writeState(st);input.value='';tick()}
+      else{writeState(st);msg.textContent='答案不對，還有 '+(MAX_TRIES-st.f)+' 次機會';btn.disabled=false;input.select()}
+    }
+    busy=false;
+  });
+
+  /* ---- 同一個分頁重新整理不用再回答 ---- */
+  (async function init(){
+    if(tick())return;
+    var k=null;try{k=sessionStorage.getItem('gate_k')}catch(e){}
+    if(k&&subtle()){
+      try{var key=await subtle().importKey('raw',b64(k),{name:'AES-GCM'},false,['decrypt']);reveal(await decrypt(key));return}
+      catch(e){try{sessionStorage.removeItem('gate_k')}catch(_){}}
+    }
+    input.focus();
+  })();
+
+  /* ---- 解鎖後的互動 ---- */
+  function bindUI(root){
+    var last=null,open=null,igLoaded=false;
+
+    /* 彈跳視窗 */
+    function show(id){
+      var m=document.getElementById('m-'+id);if(!m)return;
+      last=document.activeElement;open=m;m.classList.add('on');
+      document.documentElement.classList.add('lock');
+      var x=m.querySelector('[data-close]');if(x)x.focus();
+      if(id==='video')loadInstagram();
+    }
+    function hide(){
+      if(!open)return;open.classList.remove('on');
+      open=null;document.documentElement.classList.remove('lock');
+      if(last&&last.focus)last.focus();
+    }
+    function loadInstagram(){
+      if(!root.querySelector('.instagram-media'))return;
+      if(window.instgrm&&window.instgrm.Embeds){window.instgrm.Embeds.process();return}
+      if(igLoaded)return;igLoaded=true;
+      var sc=document.createElement('script');sc.async=true;sc.src='https://www.instagram.com/embed.js';
+      document.body.appendChild(sc);
+    }
+
+    /* 前台／後台卡牌 */
+    var deck=root.querySelector('#deck');
+    function pick(name){
+      root.querySelectorAll('[data-card]').forEach(function(el){
+        var on=el.getAttribute('data-card')===name;el.classList.toggle('on',on);
+        if(el.classList.contains('dcard')){el.setAttribute('tabindex',on?'-1':'0');el.setAttribute('role',on?'group':'button')}
+        else el.setAttribute('aria-pressed',on?'true':'false');
+      });
+      root.querySelectorAll('[data-pick]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pick')===name?'true':'false')});
+      if(deck)deck.setAttribute('data-active',name);
+    }
+    function other(){return deck&&deck.getAttribute('data-active')==='front'?'back':'front'}
+    if(deck){
+      root.querySelectorAll('.dcard:not(.on)').forEach(function(c){c.setAttribute('tabindex','0');c.setAttribute('role','button')});
+      var sx=0,sy=0,st=0;
+      deck.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;st=Date.now()});
+      deck.addEventListener('pointerup',function(e){
+        var dx=e.clientX-sx,dy=e.clientY-sy;
+        if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<900)pick(other());
+      });
+    }
+
+    /* 組合橫向捲動 */
+    var combos=root.querySelector('.combos');
+    function navState(){
+      if(!combos)return;
+      var p=root.querySelector('.nb.prev'),n=root.querySelector('.nb.next');
+      if(p)p.disabled=combos.scrollLeft<4;
+      if(n)n.disabled=combos.scrollLeft>combos.scrollWidth-combos.clientWidth-4;
+    }
+    if(combos){combos.addEventListener('scroll',navState,{passive:true});window.addEventListener('resize',navState);setTimeout(navState,50)}
+
+    /* 點擊 */
+    root.addEventListener('click',function(e){
+      var o=e.target.closest('[data-open]');
+      if(o){e.preventDefault();show(o.getAttribute('data-open'));return}
+      if(e.target.closest('[data-close]')||(open&&e.target===open)){hide();return}
+      var s=e.target.closest('[data-scroll]');
+      if(s&&combos){combos.scrollBy({left:parseInt(s.getAttribute('data-scroll'),10)*(combos.clientWidth*0.8),behavior:'smooth'});return}
+      var p=e.target.closest('[data-pick]');if(p){pick(p.getAttribute('data-pick'));return}
+      var c=e.target.closest('.dcard:not(.on)');if(c){pick(c.getAttribute('data-card'));return}
+      var t=e.target.closest('.txt');if(t){pick(t.getAttribute('data-card'))}
+    });
+    document.addEventListener('keydown',function(e){
+      if(open){
+        if(e.key==='Escape'){hide();return}
+        if(e.key==='Tab'){
+          var f=open.querySelectorAll('button,a[href]');if(!f.length)return;
+          var a=f[0],z=f[f.length-1];
+          if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+          else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+        }
+        return;
+      }
+      if(e.key==='Enter'||e.key===' '){
+        var el=document.activeElement;
+        if(el&&el.matches&&(el.matches('.dcard:not(.on)')||el.matches('.txt'))){e.preventDefault();pick(el.getAttribute('data-card'))}
+      }
+    });
+
+    /* 往下捲動的出場動態（由左往右 10px，由快到慢）*/
+    var groups=[
+      '.hero .grid > div:first-child > *','.hero .stage',
+      '.head','.showcase .deckwrap','.showcase .txt',
+      '.mods .mod','.combos-wrap','.also','.swipe-hint',
+      '.fees .card','.about .portrait','.about > div:last-child > *'
+    ];
+    var items=[];
+    groups.forEach(function(sel){
+      root.querySelectorAll(sel).forEach(function(el,i){
+        if(el.classList.contains('rv'))return;
+        el.classList.add('rv');el.style.setProperty('--rd',Math.min(i%4,3)*0.09+'s');items.push(el);
+      });
+    });
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(reduce||!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')})}
+    else{
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}});
+      },{threshold:0.12,rootMargin:'0px 0px -5% 0px'});
+      items.forEach(function(el){io.observe(el)});
+    }
+  }
+})();
+</script>
+</body>
+</html>
